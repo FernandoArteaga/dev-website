@@ -4,34 +4,39 @@ import Icon from "$/components/Icon.astro";
 ---
 
 <Layout>
-	<h1 class="text-3xl mb-4"><span class="wave wave-animation">👋</span> Hi, thanks for stopping by!</h1>
-	<section class="text-lg text-justify">
-		<p class="mb-2">
-			My name is Fernando Arteaga. I am a software engineer focused on cloud platforms and DevOps,
-			with a strong full stack background.
-		</p>
-		<p class="mb-2">
-			Over the years I have worked with many <a href="/resume" class="underline underline-offset-2">different
-			technologies</a> across the casino industry, IoT, e-commerce, and healthcare, and I have led teams through
-			architecture, automation, and delivery challenges. I enjoy turning complex problems into reliable systems and
-			sharing what I learn along the way.
-		</p>
-		<p class="mb-2">
-			This is where I share ideas and experiences about building software and solving real world problems.
-			I hope you find something useful for your own journey.
-		</p>
+	<section>
+		<p class="font-mono text-sm text-primary mb-3">$ whoami</p>
+		<h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
+			<span class="wave wave-animation">👋</span> Hi, thanks for stopping by!
+		</h1>
+		<div class="space-y-4 text-lg leading-relaxed text-base-content/80">
+			<p>
+				My name is <span class="font-semibold text-base-content">Fernando Arteaga</span>. I am a software engineer
+				focused on cloud platforms and DevOps, with a strong full stack background.
+			</p>
+			<p>
+				Over the years I have worked with many <a href="/resume" class="link link-primary">different
+				technologies</a> across the casino industry, IoT, e-commerce, and healthcare, and I have led teams through
+				architecture, automation, and delivery challenges. I enjoy turning complex problems into reliable systems and
+				sharing what I learn along the way.
+			</p>
+			<p>
+				This is where I share ideas and experiences about building software and solving real world problems.
+				I hope you find something useful for your own journey.
+			</p>
+		</div>
 	</section>
-	<section class="text-lg mt-8">
-		<h1 class="text-3xl mb-4 text-center sm:text-left">Connect</h1>
-		<div class="flex space-x-4 justify-around px-8 sm:justify-start sm:p-0 w-full">
-			<a href="mailto:me@fernandoarteaga.dev" target="_blank">
-				<Icon name="mail" size="32" />
+	<section class="mt-12">
+		<h2 class="font-mono text-sm text-base-content/60 mb-4">// connect</h2>
+		<div class="flex flex-wrap gap-2">
+			<a class="btn btn-sm" href="mailto:me@fernandoarteaga.dev">
+				<Icon name="mail" size="18" /> Email
 			</a>
-			<a href="https://www.linkedin.com/in/fernando-arteaga-cespedes/" target="_blank">
-				<Icon name="linkedin" size="32" />
+			<a class="btn btn-sm" href="https://www.linkedin.com/in/fernando-arteaga-cespedes/" target="_blank" rel="noopener">
+				<Icon name="linkedin" size="18" /> LinkedIn
 			</a>
-			<a href="https://github.com/FernandoArteaga" target="_blank">
-				<Icon name="github" size="32" />
+			<a class="btn btn-sm" href="https://github.com/FernandoArteaga" target="_blank" rel="noopener">
+				<Icon name="github" size="18" /> GitHub
 			</a>
 		</div>
 	</section>

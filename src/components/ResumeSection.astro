@@ -6,7 +6,7 @@ interface Props {
 const { name } = Astro.props;
 ---
 
-<div>
-  <h1 class="text-2xl mb-2">{name}</h1>
+<section>
+  <h2 class="font-mono text-sm uppercase tracking-wider text-primary border-b border-base-300 pb-2 mb-4">{name}</h2>
   <slot />
-</div>
+</section>

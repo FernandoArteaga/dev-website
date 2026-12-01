@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://fernandoarteaga.dev',
+  // Preserves a single space between inline elements.
+  compressHTML: true,
   integrations: [mdx(), sitemap(), icon()],
 
   vite: {

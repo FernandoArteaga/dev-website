@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from "$/layouts/Default.astro";
 import FormattedDate from '$/components/FormattedDate.astro';
+import PageHeader from '$/components/PageHeader.astro';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => {
@@ -19,58 +20,58 @@ const isRecent = (date: Date): boolean => {
 }
 ---
 
-<Layout>
-	<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+<Layout title="Blog">
+	<PageHeader kicker="$ ls ./blog" title="Blog" description="Notes on cloud platforms, DevOps, and building software." />
+	<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 		{
 			posts.map((post) => (
-				<a href={ `/blog/${post.slug}/` } class="flex justify-center">
-					<div class="card w-96 h-fit bg-base-100 hover:bg-base-200/50 dark:bg-base-200 dark:hover:bg-base-200/50
-										  hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)] shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-					>
+				<a href={ `/blog/${post.id}/` } class="group card card-border bg-base-100 overflow-hidden transition-colors hover:border-primary/60">
+					<figure class="aspect-[3/2] bg-base-200">
 						{
-							post.data.heroImage && <figure><img src={post.data.heroImage} alt="Blog picture"/></figure>
+							post.data.heroImage ? (
+								<img src={post.data.heroImage} alt="" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"/>
+							) : (
+								<span class="font-mono text-4xl text-base-content/30" aria-hidden="true">&lt;/&gt;</span>
+							)
 						}
-						<div class="card-body">
-							<h2 class="card-title">
-								{ post.data.title }
-								{
-									isRecent(post.data.pubDate) && (
-										<span class="badge badge-soft badge-primary capitalize">new</span>
-									)
-								}
-								{
-									post.data.updatedDate && isRecent(post.data.updatedDate) && (
-										<span class="badge badge-soft badge-primary capitalize">updated</span>
-									)
-								}
-							</h2>
-							<p class="text-sm">
-								<FormattedDate date={post.data.pubDate}/>
-								{
-									post.data.updatedDate && (
-										<span class="text-xs">
-											(updated on <FormattedDate date={post.data.updatedDate}/>)
-										</span>
-									)
-								}
-							</p>
-
+					</figure>
+					<div class="card-body gap-3">
+						<p class="grow-0 font-mono text-xs text-base-content/60">
+							<FormattedDate date={post.data.pubDate}/>
 							{
-								post.data.topics.length > 0 && (
-									<div class="card-actions justify-end">
-										{
-											post.data.topics.map((topic) => (
-												<div class="badge badge-outline">{topic}</div>
-											))
-										}
-									</div>
+								post.data.updatedDate && (
+									<span> · updated <FormattedDate date={post.data.updatedDate}/></span>
 								)
 							}
-						</div>
+						</p>
+						<h2 class="card-title text-lg leading-snug group-hover:text-primary transition-colors">
+							{ post.data.title }
+							{
+								isRecent(post.data.pubDate) && (
+									<span class="badge badge-sm badge-soft badge-primary">new</span>
+								)
+							}
+							{
+								post.data.updatedDate && isRecent(post.data.updatedDate) && (
+									<span class="badge badge-sm badge-soft badge-primary">updated</span>
+								)
+							}
+						</h2>
+						<p class="grow-0 text-sm text-base-content/70 line-clamp-3">{ post.data.description }</p>
+						{
+							post.data.topics.length > 0 && (
+								<div class="card-actions mt-auto pt-2">
+									{
+										post.data.topics.map((topic) => (
+											<span class="badge badge-sm badge-ghost font-mono">#{topic}</span>
+										))
+									}
+								</div>
+							)
+						}
 					</div>
 				</a>
 			))
 		}
 	</section>
 </Layout>
-

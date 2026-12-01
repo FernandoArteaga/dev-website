@@ -4,37 +4,88 @@
 	--breakpoint-xs: 32rem;
 }
 
-@plugin "daisyui" {}
+@plugin "daisyui" {
+	themes: light --default, dark --prefersdark;
+}
 @plugin "daisyui/theme" {
 	name: "light";
 	default: true;
-	--color-primary: #e0ce58;
+	prefersdark: false;
+	color-scheme: light;
+
+	--color-base-100: oklch(99% 0.002 250);
+	--color-base-200: oklch(96.5% 0.005 250);
+	--color-base-300: oklch(91% 0.008 250);
+	--color-base-content: oklch(24% 0.02 255);
+	--color-primary: oklch(55% 0.14 160);
+	--color-primary-content: oklch(98% 0.01 160);
+	--color-secondary: oklch(55% 0.12 230);
+	--color-secondary-content: oklch(98% 0.01 230);
+	--color-accent: oklch(62% 0.16 300);
+	--color-accent-content: oklch(98% 0.01 300);
+	--color-neutral: oklch(28% 0.02 255);
+	--color-neutral-content: oklch(96% 0.005 255);
+	--color-info: oklch(62% 0.15 235);
+	--color-info-content: oklch(98% 0.01 235);
+	--color-success: oklch(60% 0.15 155);
+	--color-success-content: oklch(98% 0.01 155);
+	--color-warning: oklch(78% 0.16 75);
+	--color-warning-content: oklch(25% 0.05 75);
+	--color-error: oklch(60% 0.2 25);
+	--color-error-content: oklch(98% 0.01 25);
+
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 0.75rem;
+
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+
+	--border: 1px;
+
+	--depth: 0;
+	--noise: 0;
 }
 @plugin "daisyui/theme" {
 	name: "dark";
+	default: false;
 	prefersdark: true;
-	--color-primary: #e0ce58;
+	color-scheme: dark;
+
+	--color-base-100: oklch(18% 0.015 255);
+	--color-base-200: oklch(21.5% 0.017 255);
+	--color-base-300: oklch(28% 0.02 255);
+	--color-base-content: oklch(90% 0.01 255);
+	--color-primary: oklch(80% 0.16 160);
+	--color-primary-content: oklch(20% 0.04 160);
+	--color-secondary: oklch(75% 0.12 230);
+	--color-secondary-content: oklch(20% 0.04 230);
+	--color-accent: oklch(75% 0.14 300);
+	--color-accent-content: oklch(20% 0.04 300);
+	--color-neutral: oklch(30% 0.02 255);
+	--color-neutral-content: oklch(92% 0.01 255);
+	--color-info: oklch(72% 0.13 235);
+	--color-info-content: oklch(20% 0.04 235);
+	--color-success: oklch(75% 0.15 155);
+	--color-success-content: oklch(20% 0.04 155);
+	--color-warning: oklch(82% 0.15 80);
+	--color-warning-content: oklch(22% 0.05 80);
+	--color-error: oklch(70% 0.18 25);
+	--color-error-content: oklch(20% 0.04 25);
+
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 0.75rem;
+
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+
+	--border: 1px;
+
+	--depth: 0;
+	--noise: 0;
 }
 
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
-@font-face {
-	font-family: 'Atkinson';
-	src: url('/fonts/atkinson-regular.woff') format('woff');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Atkinson';
-	src: url('/fonts/atkinson-bold.woff') format('woff');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-body {
-	font-family: 'Atkinson', sans-serif;
+::selection {
+	background-color: color-mix(in oklch, var(--color-primary) 30%, transparent);
 }
