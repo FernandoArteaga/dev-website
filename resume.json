@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Fernando Arteaga",
-    "label": "Lead Platform Engineer",
+    "label": "Software Engineer - Passionate about technology - Team worker - Always available for a chat - Love sports, coffee, music and food",
     "image": "https://lh3.googleusercontent.com/a/ACg8ocKJil_BCMcCAcwi9BhXJVHmee5IuYV06dT1Hrqio1gmuMQ=s576-c-no",
     "email": "me@fernandoarteaga.dev",
     "phone": "",
     "url": "https://fernandoarteaga.dev",
-    "summary": "Platform engineer with ~10 years building and operating cloud-native systems, currently leading platform engineering for a virtual care platform handling PHI/PII across Canada.\nMy work sits on the reliability side of the platform: 99.95% availability sustained over 24+ months across ~150 microservices, on-call rotation, and a habit of turning incident findings into standards other teams inherit rather than one-off fixes.\nComfortable owning a platform end to end — architecture, k8s, IaC, CI/CD, observability, security — and equally comfortable writing the runbook so the rest of the team can run it without me.",
+    "summary": "Software engineer with ~10 years building and operating cloud-native systems, specialized in platform engineering. Currently leading platform engineering for a virtual care platform handling PHI/PII across Canada.\nMy work sits on the reliability side of the platform: 99.95% availability sustained over 24+ months across ~150 microservices, on-call rotation, and a habit of turning incident findings into standards other teams inherit.\nComfortable owning a platform end to end (architecture, k8s, IaC, CI/CD, observability, security) and equally comfortable writing the runbook so the rest of the team can run it without me.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -14,13 +14,7 @@
       "countryCode": "CA",
       "region": "Quebec"
     },
-    "profiles": [
-      {
-        "network": "",
-        "username": "",
-        "url": ""
-      }
-    ]
+    "profiles": []
   },
   "work": [
     {
@@ -32,28 +26,29 @@
       "endDate": "",
       "summary": "Built and led the Platform Engineering team for MyCare, a virtual care platform handling PHI/PII for primary care, mental health, and prescription services across Canada. Owned the platform from cloud architecture down to developer experience for ~30 engineers shipping ~150 microservices.",
       "highlights": [
-        "Held 99.95% availability across 24+ months against a 98% SLA, on a platform SLO of 99% of external requests completing under 3s over rolling 30-day windows. Carried on-call and ran COE postmortems through to closed actions, not just written findings.",
-        "Standardized IaC across the org with a Terragrunt + reusable Terraform module system built against Telus CSO security standards, giving service teams secure defaults instead of hand-rolled infra. Cut time-to-environment for new services and materially reduced SOC 2 audit prep effort.",
+        "Held 99.95% availability across 24+ months against a 98% SLA, on a platform SLO of 99% of external requests completing under 3s over rolling 30-day windows. Carried on-call and ran COE postmortems through to closed action items.",
+        "Standardized IaC across the org with a Terragrunt + reusable Terraform module system built against Telus CSO security standards, giving service teams secure defaults out of the box. Cut time-to-environment for new services and materially reduced SOC 2 audit prep effort.",
         "Shipped GitOps deployments with FluxCD and a reusable GitHub Actions library adopted across 200+ repos. Backend and frontend teams now deploy to production multiple times a day on a consistent, reviewable path with a known rollback.",
-        "Migrated EKS via blue/green through 1.27 → 1.30 → 1.35 with no customer-facing downtime, upgraded 50+ RDS instances, and moved AMI patching onto a planned release cycle rather than ad-hoc scrambles.",
+        "Migrated EKS via blue/green through 1.27 → 1.30 → 1.35 with no customer-facing downtime, upgraded 50+ RDS instances, and moved AMI patching onto a planned release cycle.",
         "Hardened the security posture end to end: tightened IAM and security groups and moved CI to self-hosted runners inside private VPCs.",
-        "Cut infrastructure spend ~40% (~$300K/year) through fleet-wide modernization — decommissioned legacy infra and reclaimed ~24 TB of MSK/EBS storage by fixing topic retention policies. Availability and performance held flat throughout.",
+        "Cut infrastructure spend ~40% (~$300K/year) through fleet-wide modernization: decommissioned legacy infra and reclaimed ~24 TB of MSK/EBS storage by fixing topic retention policies. Availability and performance held flat throughout.",
         "Built the platform team from 2 to 7, then right-sized to 5. Set the hiring bar, wrote the runbooks new engineers onboard against (EKS upgrades, RDS migrations, AMI patching), and ran demos and lunch-and-learns that brought product engineers up the k8s curve and cut platform-team interrupt load.",
-        "Built internal AI tooling — authored Claude skills for IaC scaffolding and contributed to the org-wide skills repo, cutting boilerplate for the platform team and the developers we serve."
+        "Built internal AI tooling: authored Claude skills for IaC scaffolding and contributed to the org-wide skills repo, cutting boilerplate for the platform team and the developers we serve."
       ]
     },
     {
       "name": "Dimonoff",
-      "position": "Solution Architect (Contract)",
+      "position": "Solution Architect (Part-time Contract)",
       "icon": "dimonoff",
       "url": "https://www.dimonoff.com/",
       "startDate": "July 2023",
       "endDate": "June 2026",
-      "summary": "Part-time contract alongside my primary role. Architected and built — as the sole cloud engineer — the event-driven backend powering RVE's Connect Portal, an IoT platform managing ~10,000 EV chargers in production today.",
+      "summary": "As the sole cloud engineer, designed and built the event-driven backend for RVE's Connect Portal, the new EV charger management platform Dimonoff delivered end to end (hardware, firmware, software, cloud) to replace RVE's legacy system. Live one year after development started, it manages ~10,000 chargers in production today.",
       "highlights": [
-        "Designed and built the cloud platform end to end: 5 microservices, Kafka event bus, PostgreSQL + TimescaleDB for telemetry, Redis caching, deployed to Kubernetes with Helm and full CI/CD.",
-        "Owned every layer from architecture to production — IaC, k8s clusters, ingress, certs, observability, release engineering — and the operational load that came with it. Firmware and IoT hub sat with a separate team; everything cloud-side was mine.",
-        "Mentored the cloud development team and led sprint planning, backlog shaping, and client-facing technical decisions."
+        "Designed the greenfield event-driven architecture (Redpanda, PostgreSQL + TimescaleDB, Redis on Kubernetes), sized to scale well past 10,000 chargers.",
+        "Built fault-tolerant, duplicate-safe telemetry ingestion for high charger volumes, fine-grained authorization with SpiceDB, and an event service powering custom usage reports for RVE.",
+        "Ran production end to end (IaC, CI/CD, on-call), shipping releases multiple times a week.",
+        "Led the cloud workstream: produced the initial cost and effort estimate, planned every sprint, mentored internal engineers, and onboarded and reviewed RVE's developers."
       ]
     },
     {
@@ -66,7 +61,7 @@
       "summary": "Core DevOps engineer on a 3-person platform team that delivered the new Unity Cloud platform launch in 9 months, working on the Cloud Media Platform (asset storage & Digital Twins).",
       "highlights": [
         "Co-led the GCP → Azure migration of the Cloud Media Platform, rewriting the full Terraform codebase from scratch to provision the new environment.",
-        "Designed the Kubernetes node pool strategy across heterogeneous workloads — node labels and service affinities that placed memory-optimized, GPU, and standard workloads on the right hardware, improving cluster utilization without trading away performance.",
+        "Designed the Kubernetes node pool strategy for heterogeneous workloads. Node labels and service affinities placed memory-optimized, GPU, and standard workloads on the right hardware, improving cluster utilization without trading away performance.",
         "Built and maintained the Helm charts, GitHub workflows, and Grafana/Prometheus monitoring used by internal and third-party services."
       ]
     },
@@ -80,7 +75,7 @@
       "summary": "Three roles across IoT and mobility products over two years: Lead Developer on Tero Plus, DevOps lead on Fundamentum, then Solution Architect on RVE next-gen cloud.",
       "highlights": [
         "Fundamentum (DevOps): Drove the monolith → microservices transition. Stood up the k8s cluster, built the Helm chart library other teams built on, automated CI/CD, and replaced the legacy event bus with Redpanda.",
-        "RVE (Solution Architect): Led the foundational architecture phase of the cloud-native IoT charger platform — k8s clusters, ingress, certs, databases, Redpanda event streaming. Set the technical direction the platform still runs on today.",
+        "RVE (Solution Architect): Led the foundational architecture phase of the cloud-native IoT charger platform, covering k8s clusters, ingress, certs, databases, and Redpanda event streaming. Set the technical direction the platform still runs on today.",
         "Tero Plus (Lead Developer): Owned the React Native + Firebase mobile IoT app and an Angular admin platform integrated with Google IoT Core and BigQuery for telemetry."
       ]
     },
@@ -118,22 +113,12 @@
       "highlights": []
     }
   ],
-  "volunteer": [
-    {
-      "organization": "",
-      "position": "",
-      "url": "",
-      "startDate": "",
-      "endDate": "",
-      "summary": "",
-      "highlights": []
-    }
-  ],
+  "volunteer": [],
   "education": [
     {
       "institution": "Technological University of Havana",
       "url": "",
-      "area": "Computer Engineering",
+      "area": "Computer Science Engineering",
       "studyType": "B.Eng.",
       "startDate": "2013",
       "endDate": "2018",
@@ -141,43 +126,9 @@
       "courses": []
     }
   ],
-  "awards": [
-    {
-      "title": "",
-      "date": "",
-      "awarder": "",
-      "summary": ""
-    }
-  ],
-  "certificates": [
-    {
-      "name": "Kubernetes Certified Application Developer (CKAD) with Tests",
-      "date": "November 2021",
-      "issuer": "",
-      "url": "https://www.udemy.com/certificate/UC-03dc9280-330a-4b42-aa29-430f8d62c6ed/"
-    },
-    {
-      "name": "Kubernetes for the Absolute Beginners - Hands-on",
-      "date": "June 2021",
-      "issuer": "",
-      "url": "https://www.udemy.com/certificate/UC-ab8308f4-0520-4993-8a5c-8332c388b7ac/"
-    },
-    {
-      "name": "OTP-AWSD8: Building Containerized Applications on AWS",
-      "date": "April 2020",
-      "issuer": "",
-      "url": "https://courses.edx.org/certificates/6a69410214be4ba090c7cf0cc41cb4e1"
-    }
-  ],
-  "publications": [
-    {
-      "name": "",
-      "publisher": "",
-      "releaseDate": "",
-      "url": "",
-      "summary": ""
-    }
-  ],
+  "awards": [],
+  "certificates": [],
+  "publications": [],
   "skills": [
     {
       "name": "Kubernetes & delivery",
@@ -253,6 +204,7 @@
       "level": "",
       "keywords": [
         "IAM design",
+        "SpiceDB",
         "Kubernetes RBAC",
         "secrets management",
         "image scanning",
@@ -275,21 +227,8 @@
       "fluency": "Full professional proficiency"
     }
   ],
-  "interests": [
-    {
-      "name": "Wildlife",
-      "keywords": [
-        "Ferrets",
-        "Unicorns"
-      ]
-    }
-  ],
-  "references": [
-    {
-      "name": "Jane Doe",
-      "reference": "Reference…"
-    }
-  ],
+  "interests": [],
+  "references": [],
   "projects": [
     {
       "name": "The Easy Link",

@@ -106,16 +106,20 @@ const cv = resume as CV;
 			}
 		</ResumeSection>
 
-		<ResumeSection name="Certifications">
-			{
-				cv.certificates.map((cert) => (
-					<div class="flex flex-col xs:flex-row w-full justify-between gap-1 mb-2">
-						<a class="link link-hover" href={cert.url} target="_blank" rel="noopener">{cert.name}</a>
-						<p class="font-mono text-xs text-base-content/60 shrink-0">{cert.date}</p>
-					</div>
-				))
-			}
-		</ResumeSection>
+		{
+			cv.certificates.length > 0 && (
+				<ResumeSection name="Certifications">
+					{
+						cv.certificates.map((cert) => (
+							<div class="flex flex-col xs:flex-row w-full justify-between gap-1 mb-2">
+								<a class="link link-hover" href={cert.url} target="_blank" rel="noopener">{cert.name}</a>
+								<p class="font-mono text-xs text-base-content/60 shrink-0">{cert.date}</p>
+							</div>
+						))
+					}
+				</ResumeSection>
+			)
+		}
 
 		<ResumeSection name="Languages">
 			<ul class="flex flex-wrap gap-x-8 gap-y-2">
