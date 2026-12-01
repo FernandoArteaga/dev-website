@@ -33,7 +33,7 @@
         "Hardened the security posture end to end: tightened IAM and security groups and moved CI to self-hosted runners inside private VPCs.",
         "Cut infrastructure spend ~40% (~$300K/year) through fleet-wide modernization: decommissioned legacy infra and reclaimed ~24 TB of MSK/EBS storage by fixing topic retention policies. Availability and performance held flat throughout.",
         "Built the platform team from 2 to 7, then right-sized to 5. Set the hiring bar, wrote the runbooks new engineers onboard against (EKS upgrades, RDS migrations, AMI patching), and ran demos and lunch-and-learns that brought product engineers up the k8s curve and cut platform-team interrupt load.",
-        "Built internal AI tooling: authored Claude skills for IaC scaffolding and contributed to the org-wide skills repo, cutting boilerplate for the platform team and the developers we serve."
+        "Built shared AI tooling for the team (Claude plugins and skills, including IaC scaffolding) and contributed to the org-wide skills repo, speeding up development and giving every engineer's AI-assisted work the same conventions and consistent results."
       ]
     },
     {
@@ -74,7 +74,7 @@
       "endDate": "December 2022",
       "summary": "Three roles across IoT and mobility products over two years: Lead Developer on Tero Plus, DevOps lead on Fundamentum, then Solution Architect on RVE next-gen cloud.",
       "highlights": [
-        "Tero Plus (Lead Developer): Owned the React Native + Firebase mobile IoT app and an Angular admin platform integrated with Google IoT Core and BigQuery for telemetry.",
+        "Tero Plus (Lead Developer): Led development of the React Native + Firebase mobile IoT app and its Angular admin platform, with device telemetry flowing through Google IoT Core into BigQuery.",
         "Fundamentum (DevOps): Helped lay the foundations of Fundamentum, Amotus' IoT PaaS, as it moved from a monolith to ~10 microservices on Kubernetes. Built the Helm charts the whole company deployed with, replaced the home-grown event bus with Kafka and later Redpanda, and set up CI/CD that let every team deploy on its own schedule.",
         "RVE (Solution Architect): Led the initial architecture phase and proof of concept for RVE's next-gen IoT charger platform, then returned in 2023 as a contractor to build it through to production."
       ]
