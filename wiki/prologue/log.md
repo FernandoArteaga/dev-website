@@ -8,6 +8,15 @@ description: "Append-only timeline of wiki maintenance activity."
 
 Append-only timeline of wiki maintenance activity.
 
+## [2026-12-01] ingest | Rename the Kind post
+
+- Renamed the kind post to kind-kubernetes-docker. Added public/_redirects. Updated blog.md.
+
+## [2026-12-01] ingest | Polish the UI and the theme colors
+
+- Replaced the theme colors with a slate base and a green primary. Removed the Atkinson web font.
+- Added the UI conventions section to styling.md.
+
 ## [2026-12-01] ingest | Upgrade to Astro 7 and Content Layer API
 
 - Moved the blog schema to src/content.config.ts with the glob() loader. Updated blog.md.

@@ -20,6 +20,7 @@ sources:
   - file: src/components/BlogBreadcrumb.astro
   - file: src/components/FormattedDate.astro
   - file: public/blog/
+  - file: public/_redirects
 ---
 # Blog Content Collection
 
@@ -41,6 +42,8 @@ sources:
 Posts are `.mdx` files in [src/content/blog/](../../src/content/blog/). The file name is the slug. A post can import components with the `$/` alias, for example `ProjectCard` or `BlogImg`.
 
 Put post images in `public/blog/<slug>/`. Refer to them with an absolute path, for example `heroImage: '/blog/<slug>/cover.png'`. Use [BlogImg.astro](../../src/components/BlogImg.astro) to center an inline image.
+
+When you rename a post, add a `301` line from the old URL to the new URL in [public/_redirects](../../public/_redirects). Cloudflare Pages reads this file.
 
 ## Consumers
 

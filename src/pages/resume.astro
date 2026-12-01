@@ -10,25 +10,24 @@ const cv = resume as CV;
 
 ---
 
-<Layout>
-	<div class="max-w-prose mx-auto text-justify space-y-6">
+<Layout title="Resume">
+	<div class="max-w-3xl mx-auto space-y-10">
 
-		<div class="hero rounded-lg bg-base-200 text-center lg:text-left">
-			<div class="hero-content lg:items-start flex-col lg:flex-row-reverse">
-				<img
-					class="w-32 rounded-lg shadow-2xl"
-					alt="profile-picture"
-					src="/resume-hero.jpeg"
-				/>
-				<div class="h-full flex flex-col justify-between">
-					<h1 class="text-2xl font-bold mb-2">{cv.basics.name}</h1>
-					<p class="text-l">{cv.basics.label}</p>
-				</div>
+		<header class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-6">
+			<div>
+				<p class="font-mono text-sm text-primary mb-2">$ cat resume.json</p>
+				<h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{cv.basics.name}</h1>
+				<p class="mt-2 text-lg text-base-content/70">{cv.basics.label}</p>
 			</div>
-		</div>
+			<img
+				class="w-28 h-28 rounded-box object-cover ring-1 ring-base-300"
+				alt="Fernando Arteaga"
+				src="/resume-hero.jpeg"
+			/>
+		</header>
 
 		<ResumeSection name="About">
-			<p class="whitespace-pre-line">{cv.basics.summary}</p>
+			<p class="whitespace-pre-line leading-relaxed text-base-content/80">{cv.basics.summary}</p>
 		</ResumeSection>
 
 		<ResumeSection name="Education">
@@ -38,10 +37,10 @@ const cv = resume as CV;
 					return(
 						<div class="mb-4">
 							<div class="flex flex-col xs:flex-row w-full justify-between">
-								<h3 class="text-lg font-bold text-start">{education.institution}</h3>
-								<p class="text-sm">{education.startDate} - {endYear}</p>
+								<h3 class="font-semibold">{education.institution}</h3>
+								<p class="font-mono text-xs text-base-content/60 shrink-0">{education.startDate} – {endYear}</p>
 							</div>
-							<p>{education.studyType} in {education.area}</p>
+							<p class="text-base-content/70">{education.studyType} in {education.area}</p>
 						</div>
 					)
 				})
@@ -49,13 +48,18 @@ const cv = resume as CV;
 		</ResumeSection>
 
 		<ResumeSection name="Skills">
-			<ul class="mb-4 ml-4 list-disc">
+			<dl class="space-y-3">
 				{
 					cv.skills.map((skill) => (
-						<li><span class="font-bold">{skill.name}</span>: {skill.keywords.join(', ')}.</li>
+						<div class="flex flex-col sm:flex-row gap-1 sm:gap-4">
+							<dt class="font-semibold sm:w-40 shrink-0">{skill.name}</dt>
+							<dd class="flex flex-wrap gap-1.5">
+								{skill.keywords.map((keyword) => <span class="badge badge-sm badge-ghost font-mono">{keyword}</span>)}
+							</dd>
+						</div>
 					))
 				}
-			</ul>
+			</dl>
 		</ResumeSection>
 
 		<ResumeSection name="Work experience">
@@ -64,31 +68,31 @@ const cv = resume as CV;
 					const endYear: string = work.endDate && work.endDate != "" ? work.endDate : "Current"
 					const iconName: IconName = work.icon ? work.icon : "briefcase";
 					const buildATag = (url: string, name: string) => {
-						return url && url != "" ? <a class="link" href={url} target="_blank">{name}</a> : name;
+						return url && url != "" ? <a class="link link-hover link-primary" href={url} target="_blank" rel="noopener">{name}</a> : name;
 					}
 					return(
-						<div class="mb-4">
-							<div class="flex flex-col xs:flex-row w-full justify-between mb-2">
-								<div class="flex space-x-2 hover:text-primary">
-									<Icon name={iconName} size="24" />
+						<div class="mb-8 last:mb-0">
+							<div class="flex flex-col xs:flex-row w-full justify-between gap-1 mb-2">
+								<div class="flex items-start gap-2">
+									<Icon name={iconName} size="22" class="shrink-0 mt-0.5 text-base-content/70" />
 									{
 										work.name && work.name != "" ? (
-											<h3 class="text-lg font-bold text-start">
-												{work.position} at {buildATag(work.url, work.name)}
+											<h3 class="font-semibold">
+												{work.position} <span class="text-base-content/60 font-normal">at</span> {buildATag(work.url, work.name)}
 											</h3>
 										) : (
-											<h3 class="text-lg font-bold text-start">
+											<h3 class="font-semibold">
 												{work.position}
 											</h3>
 										)
 									}
 								</div>
-								<p class="text-sm">{ work.startDate } - { endYear }</p>
+								<p class="font-mono text-xs text-base-content/60 shrink-0">{ work.startDate } – { endYear }</p>
 							</div>
-							<p class="whitespace-pre-line">{ work.summary }</p>
+							<p class="whitespace-pre-line text-base-content/80">{ work.summary }</p>
 							{
 								work.highlights && work.highlights.length > 0 &&
-								<ul class="ml-4 list-disc">
+								<ul class="mt-2 ml-5 list-disc space-y-1 text-base-content/80 marker:text-primary">
 									{
 										work.highlights.map((highlight) => (
 											<li >{highlight}</li>
@@ -105,19 +109,19 @@ const cv = resume as CV;
 		<ResumeSection name="Certifications">
 			{
 				cv.certificates.map((cert) => (
-					<div class="flex flex-col xs:flex-row w-full justify-between ">
-						<a class="text-start link" href={cert.url} target="_blank">{cert.name}</a>
-						<p class="text-sm">{cert.date}</p>
+					<div class="flex flex-col xs:flex-row w-full justify-between gap-1 mb-2">
+						<a class="link link-hover" href={cert.url} target="_blank" rel="noopener">{cert.name}</a>
+						<p class="font-mono text-xs text-base-content/60 shrink-0">{cert.date}</p>
 					</div>
 				))
 			}
 		</ResumeSection>
 
 		<ResumeSection name="Languages">
-			<ul class="mb-4 ml-4 list-disc">
+			<ul class="flex flex-wrap gap-x-8 gap-y-2">
 				{
 					cv.languages.map((lang) => (
-						<li><span class="font-bold">{lang.language}</span>: {lang.fluency}.</li>
+						<li><span class="font-semibold">{lang.language}</span> <span class="text-base-content/60">· {lang.fluency}</span></li>
 					))
 				}
 			</ul>

@@ -4,18 +4,22 @@ import HeaderLink from '$/components/HeaderLink.astro';
 import ThemeToggle from "$/components/ThemeToggle.astro";
 ---
 
-<header class="px-4 py-0 shadow-md">
-	<nav class="flex flex-col text-lg sm:flex-row items-center sm:justify-between sm:h-16">
-		<div class="my-4">
-			<a href="/"><code>{SITE_TITLE}</code></a>
+<header class="sticky top-0 z-50 border-b border-base-300 bg-base-100/80 backdrop-blur">
+	<nav class="navbar max-w-5xl mx-auto px-4 sm:px-6 flex-wrap gap-y-1">
+		<div class="navbar-start w-auto grow">
+			<a href="/" class="font-mono text-sm sm:text-base font-semibold tracking-tight">
+				<span class="text-primary">~/</span>{SITE_TITLE}
+			</a>
 		</div>
-		<div class="mb-4 sm:mb-0 space-x-4">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/resume">Resume</HeaderLink>
-			<HeaderLink href="/projects">Projects</HeaderLink>
+		<div class="navbar-end w-auto order-last sm:order-none basis-full sm:basis-auto justify-start sm:justify-end">
+			<ul class="flex w-full sm:w-auto justify-center sm:justify-end gap-1 font-mono text-sm -mx-2 sm:mx-0">
+				<li><HeaderLink href="/">home</HeaderLink></li>
+				<li><HeaderLink href="/blog">blog</HeaderLink></li>
+				<li><HeaderLink href="/resume">resume</HeaderLink></li>
+				<li><HeaderLink href="/projects">projects</HeaderLink></li>
+			</ul>
 		</div>
-		<div class="hidden sm:flex space-x-4">
+		<div class="sm:ml-2">
 			<ThemeToggle />
 		</div>
 	</nav>

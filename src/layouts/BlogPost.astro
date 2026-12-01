@@ -12,33 +12,24 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 <Layout title={title} description={description}>
 	<article class="w-full max-w-prose mx-auto">
 		<BlogBreadcrumb />
-		<div class="w-full">
-			{
-			  heroImage &&
-			  <img class="rounded-xl shadow-xl" src={heroImage} alt="" />
-			}
-		</div>
-		<div class="py-4 m-auto text-lg">
-			<div class="px-4 text-center">
-				<h1 class="mb-2 text-2xl">{title}</h1>
-
-				<div class="mb-2 text-base">
-					<FormattedDate date={pubDate} />
-					{
-						updatedDate && (
-							<span class="italic">
-								(updated on <FormattedDate date={updatedDate} />)
-							</span>
-						)
-					}
-				</div>
-				<p>{description}</p>
-			</div>
-			<div class="divider"></div>
-			<div class="prose">
-				<slot />
-			</div>
+		<header class="mb-8">
+			<h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">{title}</h1>
+			<p class="mt-3 text-lg text-base-content/70">{description}</p>
+			<p class="mt-4 font-mono text-xs text-base-content/60">
+				<FormattedDate date={pubDate} />
+				{
+					updatedDate && (
+						<span> · updated <FormattedDate date={updatedDate} /></span>
+					)
+				}
+			</p>
+		</header>
+		{
+			heroImage &&
+			<img class="w-full rounded-box ring-1 ring-base-300 mb-10" src={heroImage} alt="" />
+		}
+		<div class="prose prose-lg max-w-none prose-headings:tracking-tight prose-a:text-primary prose-img:rounded-box">
+			<slot />
 		</div>
 	</article>
 </Layout>
-

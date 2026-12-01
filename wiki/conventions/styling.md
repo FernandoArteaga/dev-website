@@ -13,7 +13,7 @@ sources:
   - file: src/components/ThemeToggle.astro
   - file: postcss.config.cjs
   - file: astro.config.mjs
-  - file: public/fonts/
+  - file: src/components/PageHeader.astro
 ---
 # Styling and Theme
 
@@ -32,18 +32,27 @@ Tailwind v4 runs through the `@tailwindcss/vite` plugin in [astro.config.mjs](..
 
 ## daisyUI themes
 
-`global.css` defines two themes:
+`global.css` defines every color token of the two themes in OKLCH. Both themes use a slate base and a green `primary`:
 
-| Theme | Flag | `--color-primary` |
-|---|---|---|
-| `light` | `default: true` | `#e0ce58` |
-| `dark` | `prefersdark: true` | `#e0ce58` |
+| Theme | Flag | `--color-base-100` | `--color-primary` |
+|---|---|---|---|
+| `light` | `default: true` | `oklch(99% 0.002 250)` | `oklch(55% 0.14 160)` |
+| `dark` | `prefersdark: true` | `oklch(18% 0.015 255)` | `oklch(80% 0.16 160)` |
 
-Components use daisyUI classes such as `card`, `badge`, `hero`, `swap`, `tooltip`, `breadcrumbs`, and `divider`.
+Both themes set `--depth: 0`, `--radius-box: 0.75rem`, and `--radius-field: 0.5rem`.
+
+## UI conventions
+
+- Cards use `card card-border bg-base-100` with `hover:border-primary/60`. Cards have no custom shadows.
+- Monospace (`font-mono`) marks the site name, navigation, dates, tags, and the shell-style kicker above each page title.
+- [PageHeader.astro](../../src/components/PageHeader.astro) renders the kicker, the title, and the description of the Blog and Projects pages.
+- Secondary text uses `text-base-content/60` or `text-base-content/70`. Components do not use the Tailwind `dark:` variant.
+- daisyUI gives `flex-grow: 1` to a `p` in `card-body`. Add `grow-0` to a card paragraph that must keep its height.
+- A component that MDX posts embed, such as `ProjectCard`, has the `not-prose` class.
 
 ## Fonts
 
-`global.css` declares the `Atkinson` font from `public/fonts/atkinson-regular.woff` and `public/fonts/atkinson-bold.woff`. `BaseHead.astro` preloads both files. A code comment in `global.css` states that the base CSS comes from the Bear Blog default CSS (MIT license).
+The site uses the Tailwind default system font stacks (`font-sans` and `font-mono`). It loads no web font.
 
 ## Theme toggle
 
@@ -53,7 +62,7 @@ Components use daisyUI classes such as `card`, `badge`, `hero`, `swap`, `tooltip
 2. Set the `light` or `dark` class and the `data-theme` attribute on `<html>`.
 3. Write the selection to `localStorage.theme`.
 
-The script also supports the value `system`, but the checkbox only writes `light` or `dark`. `Nav.astro` shows the toggle only at the `sm` breakpoint and above.
+The script also supports the value `system`, but the checkbox only writes `light` or `dark`. `Nav.astro` shows the toggle at all breakpoints.
 
 ## Stops applying when
 
