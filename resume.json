@@ -60,9 +60,9 @@
       "endDate": "January 2024",
       "summary": "Core DevOps engineer on a 3-person platform team that delivered the new Unity Cloud platform launch in 9 months, working on the Cloud Media Platform (asset storage & Digital Twins).",
       "highlights": [
-        "Co-led the GCP → Azure migration of the Cloud Media Platform, rewriting the full Terraform codebase from scratch to provision the new environment.",
-        "Designed the Kubernetes node pool strategy for heterogeneous workloads. Node labels and service affinities placed memory-optimized, GPU, and standard workloads on the right hardware, improving cluster utilization without trading away performance.",
-        "Built and maintained the Helm charts, GitHub workflows, and Grafana/Prometheus monitoring used by internal and third-party services."
+        "Co-led the GCP → Azure migration of the Cloud Media Platform: ~10 services across 3 environments, with the Terraform codebase rewritten from scratch and new Helm charts and Skaffold-based CI/CD. Delivered on time for the launch.",
+        "Cut the cluster node count by 70% with a node pool strategy that matched memory-optimized, GPU (3D processing, Digital Twin conversion) and standard workloads to the right hardware through node labels and affinities.",
+        "Moved the platform's monitoring onto Unity's central observability stack, run by the o11y team, and set up its alerts and dashboards."
       ]
     },
     {
@@ -74,9 +74,9 @@
       "endDate": "December 2022",
       "summary": "Three roles across IoT and mobility products over two years: Lead Developer on Tero Plus, DevOps lead on Fundamentum, then Solution Architect on RVE next-gen cloud.",
       "highlights": [
-        "Fundamentum (DevOps): Drove the monolith → microservices transition. Stood up the k8s cluster, built the Helm chart library other teams built on, automated CI/CD, and replaced the legacy event bus with Redpanda.",
-        "RVE (Solution Architect): Led the foundational architecture phase of the cloud-native IoT charger platform, covering k8s clusters, ingress, certs, databases, and Redpanda event streaming. Set the technical direction the platform still runs on today.",
-        "Tero Plus (Lead Developer): Owned the React Native + Firebase mobile IoT app and an Angular admin platform integrated with Google IoT Core and BigQuery for telemetry."
+        "Tero Plus (Lead Developer): Owned the React Native + Firebase mobile IoT app and an Angular admin platform integrated with Google IoT Core and BigQuery for telemetry.",
+        "Fundamentum (DevOps): Helped lay the foundations of Fundamentum, Amotus' IoT PaaS, as it moved from a monolith to ~10 microservices on Kubernetes. Built the Helm charts the whole company deployed with, replaced the home-grown event bus with Kafka and later Redpanda, and set up CI/CD that let every team deploy on its own schedule.",
+        "RVE (Solution Architect): Led the initial architecture phase and proof of concept for RVE's next-gen IoT charger platform, then returned in 2023 as a contractor to build it through to production."
       ]
     },
     {
@@ -86,10 +86,10 @@
       "url": "https://axes.ai/",
       "startDate": "September 2018",
       "endDate": "March 2021",
-      "summary": "Casino management platforms.",
+      "summary": "Casino management SaaS for operators in Canada and the US.",
       "highlights": [
-        "Cashdesk (Software Architect / Lead Backend): Architected a kiosk-style operator platform end to end, including an in-house IAM system modeled on AWS IAM for multi-tenant role and permission management. Led the backend microservices and the Angular frontend; ran production deploys to Azure via Azure DevOps.",
-        "LID (Lead Backend): Owned the Ticket-In Ticket-Out (TiTo) suite. Re-architected the legacy ticket service in Python + Flask, integrated Kafka and RabbitMQ for real-time processing, and shipped REST and SOAP APIs for vendor integrations."
+        "LID (Lead Backend): Took over the Java/Akka system that ran Ticket-In Ticket-Out (TiTo) and talked to the controller wired into the casino gaming machines. Led its breakup into Python microservices with Kafka and RabbitMQ, giving the LID a real API in place of a proprietary protocol only those two devices understood. That API became the foundation Cashdesk was built on.",
+        "Cashdesk (Software Architect / Lead Backend): Architected a kiosk-style cashless operator platform on top of the new LID API, including an in-house IAM system modeled on AWS IAM for multi-tenant roles and permissions. Led the backend microservices and Angular frontend, and took it to production on Azure via Azure DevOps."
       ]
     },
     {
