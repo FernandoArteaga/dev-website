@@ -33,7 +33,7 @@ Edit content in `resume.json`. Do not edit text in the pages.
 - `education`
 - `skills`
 - `work`
-- `certificates`
+- `certificates` (the Certifications section renders only when the array is not empty)
 - `languages`
 
 It does not render `volunteer`, `awards`, `publications`, `interests`, or `references`.

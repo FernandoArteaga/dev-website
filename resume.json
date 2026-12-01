@@ -6,7 +6,7 @@
     "email": "me@fernandoarteaga.dev",
     "phone": "",
     "url": "https://fernandoarteaga.dev",
-    "summary": "Software engineer specialized in cloud development. Experienced in Platform Engineering and DevOps, with strong foundations in Backend and Frontend development. \nExperienced in team leadership and adept at guiding projects to success.\nStrong analytical and teamwork skills. Good communication skills and enjoys exchanging ideas. High learning ability and easily adapt to new technologies.\nCreative and innovative.",
+    "summary": "Software engineer with ~10 years building and operating cloud-native systems, specialized in platform engineering. Currently leading platform engineering for a virtual care platform handling PHI/PII across Canada.\nMy work sits on the reliability side of the platform: 99.95% availability sustained over 24+ months across ~150 microservices, on-call rotation, and a habit of turning incident findings into standards other teams inherit.\nComfortable owning a platform end to end (architecture, k8s, IaC, CI/CD, observability, security) and equally comfortable writing the runbook so the rest of the team can run it without me.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -14,40 +14,41 @@
       "countryCode": "CA",
       "region": "Quebec"
     },
-    "profiles": [{
-      "network": "",
-      "username": "",
-      "url": ""
-    }]
+    "profiles": []
   },
   "work": [
     {
-      "name": "Telus",
+      "name": "Telus Health",
       "position": "Lead Platform Engineer",
       "icon": "telus",
       "url": "https://www.telus.com/en/health",
       "startDate": "March 2024",
       "endDate": "",
-      "summary": "Lead the Platform Engineering team in developing and maintaining the MyCare solution.",
+      "summary": "Built and led the Platform Engineering team for MyCare, a virtual care platform handling PHI/PII for primary care, mental health, and prescription services across Canada. Owned the platform from cloud architecture down to developer experience for ~30 engineers shipping ~150 microservices.",
       "highlights": [
-        "Guide and mentor the DevOps team to ensure the successful delivery of functionalities.",
-        "Develop and execute strategic plans for the implementation and evolution of DevOps practices within the organization, aligning with business objectives.",
-        "Collaborate with development, operations, and QA teams to streamline processes, improve collaboration, and accelerate time to market for software delivery.",
-        "Spearhead the design and implementation of infrastructure automation and CI/CD pipelines for seamless software delivery using tools like Terraform, Flux CD and GitHub Actions.",
-        "Architect cloud infrastructure on AWS to optimize scalability, reliability, and performance."
+        "Held 99.95% availability across 24+ months against a 98% SLA, on a platform SLO of 99% of external requests completing under 3s over rolling 30-day windows. Carried on-call and ran COE postmortems through to closed action items.",
+        "Standardized IaC across the org with a Terragrunt + reusable Terraform module system built against Telus CSO security standards, giving service teams secure defaults out of the box. Cut time-to-environment for new services and materially reduced SOC 2 audit prep effort.",
+        "Shipped GitOps deployments with FluxCD and a reusable GitHub Actions library adopted across 200+ repos. Backend and frontend teams now deploy to production multiple times a day on a consistent, reviewable path with a known rollback.",
+        "Migrated EKS via blue/green through 1.27 → 1.30 → 1.35 with no customer-facing downtime, upgraded 50+ RDS instances, and moved AMI patching onto a planned release cycle.",
+        "Hardened the security posture end to end: tightened IAM and security groups and moved CI to self-hosted runners inside private VPCs.",
+        "Cut infrastructure spend ~40% (~$300K/year) through fleet-wide modernization: decommissioned legacy infra and reclaimed ~24 TB of MSK/EBS storage by fixing topic retention policies. Availability and performance held flat throughout.",
+        "Built the platform team from 2 to 7, then right-sized to 5. Set the hiring bar, wrote the runbooks new engineers onboard against (EKS upgrades, RDS migrations, AMI patching), and ran demos and lunch-and-learns that brought product engineers up the k8s curve and cut platform-team interrupt load.",
+        "Built shared AI tooling for the team (Claude plugins and skills, including IaC scaffolding) and contributed to the org-wide skills repo, speeding up development and giving every engineer's AI-assisted work the same conventions and consistent results."
       ]
     },
     {
       "name": "Dimonoff",
-      "position": "Solution Architect",
+      "position": "Solution Architect (Part-time Contract)",
       "icon": "dimonoff",
       "url": "https://www.dimonoff.com/",
       "startDate": "July 2023",
-      "endDate": "March 2024",
-      "summary": "Led the RVE next-gen cloud project as a Solution Architect. Overseeing analysis, design, and implementation of a new IoT charger management platform. Guided the cloud development team in backend and frontend operations, emphasizing leadership in task planning, solution architecture, and automation of CI/CD pipelines to enhance project efficiency. Mentored the team to foster a collaborative work environment.",
+      "endDate": "June 2026",
+      "summary": "As the sole cloud engineer, designed and built the event-driven backend for RVE's Connect Portal, the new EV charger management platform Dimonoff delivered end to end (hardware, firmware, software, cloud) to replace RVE's legacy system. Live one year after development started, it manages ~10,000 chargers in production today.",
       "highlights": [
-        "Translate project needs into actionable tasks, and guarantee the development and delivery of features on time.",
-        "Provided strategic guidance alongside technical support to facilitate effective integration and utilization of platform features, ensuring clients successfully leveraged the application's capabilities."
+        "Designed the greenfield event-driven architecture (Redpanda, PostgreSQL + TimescaleDB, Redis on Kubernetes), sized to scale well past 10,000 chargers.",
+        "Built fault-tolerant, duplicate-safe telemetry ingestion for high charger volumes, fine-grained authorization with SpiceDB, and an event service powering custom usage reports for RVE.",
+        "Ran production end to end (IaC, CI/CD, on-call), shipping releases multiple times a week.",
+        "Led the cloud workstream: produced the initial cost and effort estimate, planned every sprint, mentored internal engineers, and onboarded and reviewed RVE's developers."
       ]
     },
     {
@@ -57,14 +58,11 @@
       "url": "https://unity.com/",
       "startDate": "January 2023",
       "endDate": "January 2024",
-      "summary": "As a DevOps Engineer on the Cloud Media Platform team, a core part of Unity Cloud services, I played a significant role in the collaborative effort to successfully launch the new Unity Cloud in a short 9-month timeframe.",
+      "summary": "Core DevOps engineer on a 3-person platform team that delivered the new Unity Cloud platform launch in 9 months, working on the Cloud Media Platform (asset storage & Digital Twins).",
       "highlights": [
-        "Migration of the whole Cloud infrastructure from GCP to Azure. Use Terraform for IaC. Setting up the infrastructure from scratch.",
-        "Provide infrastructure support to different development teams.",
-        "Manage Kubernetes clusters.",
-        "Monitoring services using Grafana and Prometheus.",
-        "Manage Helm charts.",
-        "Create and manage GitHub workflows to deploy internal and third-party services."
+        "Co-led the GCP → Azure migration of the Cloud Media Platform: ~10 services across 3 environments, with the Terraform codebase rewritten from scratch and new Helm charts and Skaffold-based CI/CD. Delivered on time for the launch.",
+        "Cut the cluster node count by 70% with a node pool strategy that matched memory-optimized, GPU (3D processing, Digital Twin conversion) and standard workloads to the right hardware through node labels and affinities.",
+        "Moved the platform's monitoring onto Unity's central observability stack, run by the o11y team, and set up its alerts and dashboards."
       ]
     },
     {
@@ -74,14 +72,11 @@
       "url": "https://www.dimonoff.com/",
       "startDate": "March 2021",
       "endDate": "December 2022",
-      "summary": "At Dimonoff I worked on several projects, assuming different roles in each one. Demonstrating competencies as Solution Architect for the new generation of the RVE cloud solution, as DevOps specialist for the Mobility solution and as Lead Developer for Tero Plus.",
+      "summary": "Three roles across IoT and mobility products over two years: Lead Developer on Tero Plus, DevOps lead on Fundamentum, then Solution Architect on RVE next-gen cloud.",
       "highlights": [
-        "Analysis and design of new Cloud platforms. Requirements gathering.",
-        "Task planning (Spints).",
-        "Responsible for production releases.",
-        "Manage Kubernetes clusters.",
-        "Manage Helm charts.",
-        "Create and manage Bitbucket pipelines to deploy internal and third-party services."
+        "Tero Plus (Lead Developer): Led development of the React Native + Firebase mobile IoT app and its Angular admin platform, with device telemetry flowing through Google IoT Core into BigQuery.",
+        "Fundamentum (DevOps): Helped lay the foundations of Fundamentum, Amotus' IoT PaaS, as it moved from a monolith to ~10 microservices on Kubernetes. Built the Helm charts the whole company deployed with, replaced the home-grown event bus with Kafka and later Redpanda, and set up CI/CD that let every team deploy on its own schedule.",
+        "RVE (Solution Architect): Led the initial architecture phase and proof of concept for RVE's next-gen IoT charger platform, then returned in 2023 as a contractor to build it through to production."
       ]
     },
     {
@@ -91,129 +86,130 @@
       "url": "https://axes.ai/",
       "startDate": "September 2018",
       "endDate": "March 2021",
-      "summary": "At Axes, I took on critical roles in several projects, demonstrating my leadership and technical capabilities. As Lead Developer of the LID product, I managed the TiTo system for casinos, oversaw its operation and maintenance, and managed production releases. I also played a crucial role as Software Architect/Lead Developer for the Cashdesk product, where I led the design and architecture of a kiosk-style system, as well as the backend and frontend teams.",
+      "summary": "Casino management SaaS for operators in Canada and the US.",
       "highlights": [
-        "Integration of cloud solutions to optimize transaction processing such as Kafka and RabbitMQ. As well as Elasticsearch to optimize the log system.",
-        "Development of a new ticket management service to replace the old one.",
-        "Responsible for production releases.",
-        "Implementation of a private Identity provider like AWS IAM."
+        "LID (Lead Backend): Took over the Java/Akka system that ran Ticket-In Ticket-Out (TiTo) and talked to the controller wired into the casino gaming machines. Led its breakup into Python microservices with Kafka and RabbitMQ, giving the LID a real API in place of a proprietary protocol only those two devices understood. That API became the foundation Cashdesk was built on.",
+        "Cashdesk (Software Architect / Lead Backend): Architected a kiosk-style cashless operator platform on top of the new LID API, including an in-house IAM system modeled on AWS IAM for multi-tenant roles and permissions. Led the backend microservices and Angular frontend, and took it to production on Azure via Azure DevOps."
       ]
     },
     {
       "name": "",
-      "position": "Freelancer",
+      "position": "Freelance Software Developer",
       "icon": "briefcase",
       "url": "",
       "startDate": "March 2016",
       "endDate": "September 2018",
-      "summary": "Led the end-to-end process for designing, developing, and launching a web accounting management system tailored for gastronomic businesses and an online sales and classifieds system.",
+      "summary": "Full-stack web apps for SMBs in hospitality and e-commerce (PHP/Yii2, MySQL), alongside my engineering degree.",
       "highlights": []
     },
     {
       "name": "Gamma S.A.",
-      "position": "Software developer internship",
+      "position": "Software Developer Intern",
       "icon": "briefcase",
       "url": "",
       "startDate": "March 2016",
       "endDate": "January 2018",
-      "summary": "Revitalized and enhanced a business intelligence application through thoughtful design and development, focusing on improving the functionality and features of the existing system. Demonstrated expertise in refining and optimizing business intelligence solutions to meet evolving needs and standards.",
+      "summary": "BI web application for industrial maintenance operations.",
       "highlights": []
     }
   ],
-  "volunteer": [{
-    "organization": "",
-    "position": "",
-    "url": "",
-    "startDate": "",
-    "endDate": "",
-    "summary": "",
-    "highlights": []
-  }],
-  "education": [{
-    "institution": "Technological University Of Havana",
-    "url": "",
-    "area": "Software Engineer",
-    "studyType": "Bachelor",
-    "startDate": "2013",
-    "endDate": "2018",
-    "score": "",
-    "courses": []
-  }],
-  "awards": [{
-    "title": "",
-    "date": "",
-    "awarder": "",
-    "summary": ""
-  }],
-  "certificates": [
+  "volunteer": [],
+  "education": [
     {
-      "name": "Kubernetes Certified Application Developer (CKAD) with Tests",
-      "date": "November 2021",
-      "issuer": "",
-      "url": "https://www.udemy.com/certificate/UC-03dc9280-330a-4b42-aa29-430f8d62c6ed/"
-    },
-    {
-      "name": "Kubernetes for the Absolute Beginners - Hands-on",
-      "date": "June 2021",
-      "issuer": "",
-      "url": "https://www.udemy.com/certificate/UC-ab8308f4-0520-4993-8a5c-8332c388b7ac/"
-    },
-    {
-      "name": "OTP-AWSD8: Building Containerized Applications on AWS",
-      "date": "April 2020",
-      "issuer": "",
-      "url": "https://courses.edx.org/certificates/6a69410214be4ba090c7cf0cc41cb4e1"
+      "institution": "Technological University of Havana",
+      "url": "",
+      "area": "Computer Science Engineering",
+      "studyType": "B.Eng.",
+      "startDate": "2013",
+      "endDate": "2018",
+      "score": "",
+      "courses": []
     }
   ],
-  "publications": [{
-    "name": "",
-    "publisher": "",
-    "releaseDate": "",
-    "url": "",
-    "summary": ""
-  }],
+  "awards": [],
+  "certificates": [],
+  "publications": [],
   "skills": [
     {
-      "name": "Programming languages",
-      "level": "",
-      "keywords": ["Go", "Python 3", "TypeScript"]
-    },
-    {
-      "name": "DevOps",
+      "name": "Kubernetes & delivery",
       "level": "",
       "keywords": [
-        "Kubernetes", "Helm", "Terraform", "Docker", "Skaffold", "GitHub workflows", "GitLab CI/CD", "Bitbucket pipelines",
-        "Grafana & Prometheus"
+        "EKS",
+        "AKS",
+        "GKE",
+        "Helm",
+        "FluxCD (GitOps)",
+        "GitHub Actions",
+        "Docker",
+        "Terraform",
+        "Terragrunt"
+      ]
+    },
+    {
+      "name": "Reliability & observability",
+      "level": "",
+      "keywords": [
+        "SLO definition",
+        "on-call",
+        "COE postmortems",
+        "Grafana",
+        "Prometheus",
+        "OpenTelemetry",
+        "Datadog"
+      ]
+    },
+    {
+      "name": "Distributed systems",
+      "level": "",
+      "keywords": [
+        "Kafka",
+        "MSK",
+        "Redpanda",
+        "RabbitMQ",
+        "PostgreSQL",
+        "TimescaleDB",
+        "Redis"
       ]
     },
     {
       "name": "Cloud",
       "level": "",
       "keywords": [
-        "GCP", "AWS", "Azure", "Google Firebase", "Amazon Amplify", "Digital Ocean", "Elasticsearch",
-        "RabbitMQ", "Kafka", "Redpanda"
+        "AWS",
+        "Azure",
+        "GCP"
       ]
     },
     {
       "name": "Backend",
       "level": "",
       "keywords": [
-        "FastAPI", "Flask", "Gin", "Hapi", "Express", "Rest API", "Microservices", "Prisma ORM", "SQLAlchemy",
-        "Event-Driven", "Unit Test", "Integration Test"
+        "Python (FastAPI, Flask)",
+        "Go (Gin)",
+        "Node.js"
       ]
     },
     {
       "name": "Frontend",
       "level": "",
       "keywords": [
-        "Angular", "Astro", "VueJS", "Nuxt", "Svelte", "Sveltekit", "NodeJS", "Tailwind", "Cypress"
+        "Angular",
+        "SvelteKit",
+        "Vue/Nuxt",
+        "Tailwind"
       ]
     },
     {
-      "name": "Databases",
+      "name": "Security",
       "level": "",
       "keywords": [
-        "PostgreSQL", "MySQL (MariaDB)", "SQLite", "MongoDB", "Redis", "Memcached"
+        "IAM design",
+        "SpiceDB",
+        "Kubernetes RBAC",
+        "secrets management",
+        "image scanning",
+        "network hardening",
+        "SOC 2 readiness"
       ]
     }
   ],
@@ -231,17 +227,8 @@
       "fluency": "Full professional proficiency"
     }
   ],
-  "interests": [{
-    "name": "Wildlife",
-    "keywords": [
-      "Ferrets",
-      "Unicorns"
-    ]
-  }],
-  "references": [{
-    "name": "Jane Doe",
-    "reference": "Reference…"
-  }],
+  "interests": [],
+  "references": [],
   "projects": [
     {
       "name": "The Easy Link",
