@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  kicker?: string;
+  description?: string;
+}
+
+const { title, kicker, description } = Astro.props;
+---
+
+<header class="mb-10">
+  {kicker && <p class="font-mono text-sm text-primary mb-2">{kicker}</p>}
+  <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{title}</h1>
+  {description && <p class="mt-3 max-w-prose text-base-content/70">{description}</p>}
+</header>

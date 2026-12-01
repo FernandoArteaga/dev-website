@@ -8,12 +8,14 @@ const { href, ...props } = Astro.props;
 const { pathname } = Astro.url;
 const subpath = pathname.match(/[^\/]+/g);
 const isActive = href === pathname || href === '/' + subpath?.[0];
-const tailwindClasses = isActive ?
-	'font-bold underline decoration-primary decoration-4 underline-offset-24' :
-	'no-underline';
 ---
 
 <a href={href}
-	 class:list={['inline-block, hover:text-primary', tailwindClasses]} {...props}>
+	 aria-current={isActive ? 'page' : undefined}
+	 class:list={[
+		 'inline-block rounded-field px-2 py-1 transition-colors hover:bg-base-200 hover:text-base-content',
+		 isActive ? 'text-primary' : 'text-base-content/70',
+	 ]}
+	 {...props}>
 	<slot />
 </a>

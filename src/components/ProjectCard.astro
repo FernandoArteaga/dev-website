@@ -1,7 +1,6 @@
 ---
 import Icon from "$/components/Icon.astro";
 import type { Project } from "$/types/resume";
-import { concatTexts } from "$/utils.ts";
 
 interface Props {
   project: Project;
@@ -19,38 +18,34 @@ const iconName = (url?: string) => {
 const icon = iconName(repository);
 ---
 
-<div class={concatTexts(
-  "card w-full sm:max-w-96",
-  "bg-base-100 hover:bg-base-200/50 dark:bg-base-200 dark:hover:bg-base-200/50",
-  "hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)] shadow-[0_8px_30px_rgb(0,0,0,0.12)]",
-)}>
-  <div class="card-body p-6">
-    <div class="flex space-x-4 ">
-      <h1 class="text-lg">
+<div class="not-prose card card-border bg-base-100 h-full transition-colors hover:border-primary/60">
+  <div class="card-body gap-3">
+    <div class="flex items-start justify-between gap-3">
+      <h2 class="card-title text-lg leading-snug">
         {
-          url && url != "" ? <a class="link" href={url} target="_blank">{name}</a> : name
+          url && url != "" ? <a class="link link-hover" href={url} target="_blank" rel="noopener">{name}</a> : name
         }
-      </h1>
-      {
-        status == "archived" && (
-          <div class="tooltip" data-tip={status}>
-            <div class="badge badge-error badge-xs"></div>
-          </div>
-        )
-      }
-      {
-        icon != "" && (
-          <a class="link" href={url} target="_blank">
-            <Icon name={icon} size="20" />
-          </a>
-        )
-      }
+      </h2>
+      <div class="flex items-center gap-2 shrink-0">
+        {
+          status == "archived" && (
+            <span class="badge badge-sm badge-soft badge-error font-mono">archived</span>
+          )
+        }
+        {
+          icon != "" && (
+            <a class="btn btn-ghost btn-circle btn-xs" href={repository} target="_blank" rel="noopener" aria-label={`${name} repository`}>
+              <Icon name={icon} size="18" />
+            </a>
+          )
+        }
+      </div>
     </div>
-    <p>{description}</p>
-    <div class="card-actions justify-end mt-2">
+    <p class="grow-0 text-sm text-base-content/70">{description}</p>
+    <div class="card-actions mt-auto pt-2">
       {
         highlights.map((topic) => (
-          <div class="badge badge-outline hover:badge-outline hover:badge-primary cursor-default">{topic}</div>
+          <span class="badge badge-sm badge-ghost font-mono">{topic}</span>
         ))
       }
     </div>
