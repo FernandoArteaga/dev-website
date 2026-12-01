@@ -11,8 +11,9 @@ description: "Rollout phases and status board for wiki maturity."
 | Phase | Name | Status | Exit Signal |
 |---|---|---|---|
 | 0 | Bootstrap the wiki | completed | Required files exist |
-| 1 | Populate repo map | not-started | Architecture and exclusions are recorded |
+| 1 | Populate repo map | completed | Architecture and exclusions are recorded |
 | 2 | First ingest cycle | not-started | At least one ingest entry exists in log.md |
+| 3 | Ongoing ingest | not-started | Run ingest after each meaningful commit batch |
 
 ## Related
 

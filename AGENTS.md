@@ -1,4 +1,3 @@
-<!-- wiki-engine:shim:v2 -->
 # AI Agent Instructions
 
 This project uses a structured wiki for all documentation and agent context.
@@ -6,6 +5,4 @@ This project uses a structured wiki for all documentation and agent context.
 Start here: **[wiki/index.md](wiki/index.md)**
 
 The wiki covers architecture, conventions, active phases, and the project change log.
-To update or query the wiki, use the tool-specific workflows in
-`.github/prompts/` (GitHub Copilot) or `.claude/commands/` (Claude Code).
-<!-- /wiki-engine:shim -->
+To ingest, query, or refresh the wiki, use the workflows in `.claude/commands/`.
