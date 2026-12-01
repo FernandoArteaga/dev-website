@@ -22,11 +22,11 @@ sources:
 ---
 # Site Architecture
 
-The site is a static Astro 5 site. `astro build` writes all pages to `dist/`. The site has no server code and no client framework.
+The site is a static Astro 7 site. `astro build` writes all pages to `dist/`. The site has no server code and no client framework.
 
 ## Configuration
 
-[astro.config.mjs](../../astro.config.mjs) sets `site: 'https://fernandoarteaga.dev'`. It loads these integrations:
+[astro.config.mjs](../../astro.config.mjs) sets `site: 'https://fernandoarteaga.dev'` and `compressHTML: true`. With `compressHTML: true`, Astro keeps one space between inline elements. It loads these integrations:
 
 - `@astrojs/mdx` for the blog posts.
 - `@astrojs/sitemap`. The sitemap index is at `/sitemap-index.xml`.

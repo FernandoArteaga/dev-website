@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Role
 
 You are working on **fernandoarteaga.dev**, a personal website (blog, resume, projects) built as a static
-Astro 5 site with Tailwind CSS v4 + daisyUI v5 and an MDX blog, hosted on Cloudflare Pages.
+Astro 7 site with Tailwind CSS v4 + daisyUI v5 and an MDX blog, hosted on Cloudflare Pages.
 
 ## Workflow
 
@@ -73,7 +73,7 @@ No test suite and no linter: `pnpm check` plus `pnpm build` is the verification.
 - **`resume.json` is the data source** for both `/resume` and `/projects` pages
   (JSON Resume schema, typed as `CV` in `src/types/resume.ts`). Edit content there, not in the
   pages. `resume.md` at the root is a standalone document, not used by the site.
-- **Blog**: content collection in `src/content/blog/*.mdx`, schema in `src/content/config.ts`.
+- **Blog**: content collection in `src/content/blog/*.mdx`, schema and `glob()` loader in `src/content.config.ts`.
   Post assets live in `public/blog/<slug>/` and are referenced by absolute path
   (`/blog/<slug>/cover.png`), inline images via the `BlogImg` component.
 - **Icons**: custom SVGs in `src/icons/` served by `astro-icon`. Adding one requires also adding

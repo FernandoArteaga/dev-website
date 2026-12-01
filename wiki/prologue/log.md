@@ -8,6 +8,12 @@ description: "Append-only timeline of wiki maintenance activity."
 
 Append-only timeline of wiki maintenance activity.
 
+## [2026-12-01] ingest | Upgrade to Astro 7 and Content Layer API
+
+- Moved the blog schema to src/content.config.ts with the glob() loader. Updated blog.md.
+- Set the site version to Astro 7 in site-architecture.md.
+- Removed the legacy collection API open question from repo-map.md.
+
 ## [2026-12-01] update | Align wiki layout with the standard repo layout
 
 - Moved entities/icon-system.md to conventions/icons.md and architectures/styling-and-theme.md to conventions/styling.md.

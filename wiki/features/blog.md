@@ -10,7 +10,7 @@ tags: [blog, content, astro]
 depends_on: []
 related: [site-architecture, resume]
 sources:
-  - file: src/content/config.ts
+  - file: src/content.config.ts
   - file: src/content/blog/
   - file: src/pages/blog/index.astro
   - file: src/pages/blog/[...slug].astro
@@ -25,7 +25,7 @@ sources:
 
 ## Schema
 
-[src/content/config.ts](../../src/content/config.ts) defines the `blog` collection with `type: 'content'`. This is the legacy collection API. The pages use `post.slug` and `post.render()`.
+[src/content.config.ts](../../src/content.config.ts) defines the `blog` collection with the Content Layer API. The `glob()` loader reads `**/[^_]*.{md,mdx}` from `src/content/blog/`. `z` comes from `astro/zod` (Zod 4). The pages use `post.id` as the slug and `render(post)` from `astro:content`.
 
 | Field | Type | Required |
 |---|---|---|
@@ -53,5 +53,5 @@ Put post images in `public/blog/<slug>/`. Refer to them with an absolute path, f
 
 ## Stops applying when
 
-- `src/content/config.ts` moves to `src/content.config.ts` with a `loader` (Content Layer API).
+- The collection stops using the `glob()` loader, or `post.id` stops matching the file name.
 - The `blog` collection is removed or renamed.

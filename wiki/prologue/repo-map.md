@@ -67,7 +67,6 @@ pnpm preview   # serve dist/
 - `BaseHead.astro` declares the favicon as `image/svg+xml`, but the file is a PNG. Evidence: [src/components/BaseHead.astro](../../src/components/BaseHead.astro).
 - `HeaderLink.astro` has the class `inline-block,` with a comma, so `inline-block` does not apply. Evidence: [src/components/HeaderLink.astro](../../src/components/HeaderLink.astro).
 - `postcss.config.cjs` has no plugins and no code uses the `autoprefixer` dependency. Evidence: [postcss.config.cjs](../../postcss.config.cjs).
-- The blog collection uses the legacy `type: 'content'` API of Astro 5. Evidence: [src/content/config.ts](../../src/content/config.ts).
 
 ## Related
 

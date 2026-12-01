@@ -23,7 +23,7 @@ const isRecent = (date: Date): boolean => {
 	<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
 		{
 			posts.map((post) => (
-				<a href={ `/blog/${post.slug}/` } class="flex justify-center">
+				<a href={ `/blog/${post.id}/` } class="flex justify-center">
 					<div class="card w-96 h-fit bg-base-100 hover:bg-base-200/50 dark:bg-base-200 dark:hover:bg-base-200/50
 										  hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)] shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
 					>
