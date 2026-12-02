@@ -250,6 +250,16 @@
       "repository": "https://github.com/FernandoArteaga/dev-website"
     },
     {
+      "name": "Agent Kit",
+      "description": "AI skills that make software development smoother and faster.",
+      "highlights": [
+        "Claude Code",
+        "Agent Skills"
+      ],
+      "url": "",
+      "repository": "https://github.com/FernandoArteaga/agent-kit"
+    },
+    {
       "name": "Doodo Shop",
       "status": "archived",
       "description": "E-commerce web store.",
